@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Roabaalsar Furniture</title>
+    <style>
+        @keyframes fadeIn { 0% { opacity: 0; } 100% { opacity: 1; } }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; line-height: 1.6; color: #333; background-color: #f8f9fa; overflow-x: hidden; }
+        main { animation: fadeIn 1.5s ease-out forwards; }
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 1rem 5%; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000; }
+        .logo { font-size: 1.8rem; font-weight: bold; color: #2C3E50; letter-spacing: 1px; }
+        .nav-links { list-style: none; display: flex; margin: 0; padding: 0; }
+        .nav-links li { position: relative; padding: 0 1.5rem; }
+        .nav-links a { text-decoration: none; color: #555; font-weight: 600; font-size: 1.05rem; transition: color 0.3s ease; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 50%; width: 0; height: 3px; background-color: #1ABC9C; transition: width 0.3s ease, left 0.3s ease; }
+        .nav-links a:hover { color: #1ABC9C; }
+        .nav-links a:hover::after { width: 100%; left: 0; }
+        .hamburger { display: none; cursor: pointer; }
+        .hamburger span { display: block; width: 25px; height: 3px; margin: 5px 0; background-color: #2C3E50; transition: 0.4s; }
+        .close-icon { display: none; }
+        .cta-button { display: inline-block; padding: 1rem 2.5rem; background: #1ABC9C; color: #fff; text-decoration: none; border-radius: 5px; font-size: 1.2rem; font-weight: bold; transition: background 0.3s ease, transform 0.3s ease; box-shadow: 0 4px 10px rgba(26, 188, 156, 0.3); cursor: pointer; border: none; }
+        .cta-button:hover { background: #16a085; transform: translateY(-3px); }
+        .page-header { padding: 4rem 5%; background-color: #ecf0f1; text-align: center; }
+        .page-header h1 { font-size: 3rem; color: #2C3E50; margin: 0; }
+        
+        .about-section { display: flex; align-items: center; padding: 5rem 5%; gap: 4rem; background-color: #fff; }
+        .about-text { flex: 1; text-align: left; }
+        .about-text h2 { font-size: 2.8rem; color: #2C3E50; margin-bottom: 1.5rem; line-height: 1.2; }
+        .about-text p { font-size: 1.2rem; color: #666; line-height: 1.8; }
+        .about-image { flex: 1; text-align: center; }
+        .about-image img { max-width: 100%; border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+
+        .values-section { padding: 5rem 5%; text-align: center; background-color: #ecf0f1; }
+        .values-section h2 { font-size: 2.8rem; margin-bottom: 3.5rem; color: #2C3E50; }
+        .values-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 3rem; }
+        .value-item { background: #fff; padding: 2.5rem 2rem; border-radius: 10px; box-shadow: 0 6px 15px rgba(0,0,0,0.08); }
+        .value-icon { font-size: 3rem; color: #1ABC9C; margin-bottom: 1rem; }
+        .value-item h3 { font-size: 1.5rem; color: #2C3E50; margin-bottom: 1rem; }
+        .value-item p { color: #555; font-size: 1.05rem; }
+
+        .cta-section { padding: 5rem 5%; text-align: center; background-color: #2C3E50; color: #fff; }
+        .cta-section h2 { font-size: 2.5rem; margin: 0 0 1.5rem 0; }
+        .cta-section p { font-size: 1.2rem; margin: 0 0 2rem 0; opacity: 0.9; }
+
+        .footer { background: #2C3E50; color: #eee; padding: 4rem 5%; display: flex; justify-content: space-around; flex-wrap: wrap; gap: 2rem; }
+        .footer-column { flex: 1; min-width: 250px; max-width: 300px; }
+        .footer-column h3 { font-size: 1.5rem; color: #1ABC9C; margin-bottom: 1.5rem; }
+        .footer-column p, .footer-column a { font-size: 1rem; color: #ccc; text-decoration: none; display: block; margin-bottom: 0.8rem; transition: color 0.3s ease; }
+        .footer-column a:hover { color: #fff; }
+        .footer-column ul { list-style: none; padding: 0; }
+        .footer-column ul li { margin-bottom: 0.8rem; }
+        .footer-bottom { background: #233140; color: #aaa; text-align: center; padding: 1.5rem 5%; font-size: 0.9rem; border-top: 1px solid #3b5068; }
+        @keyframes pulse { 0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); } 70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(37, 211, 102, 0); } 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); } }
+        .whatsapp-float { position: fixed; width: 60px; height: 60px; bottom: 40px; right: 40px; background-color: #25D366; color: #FFF; border-radius: 50px; text-align: center; box-shadow: 2px 2px 6px rgba(0,0,0,0.25); z-index: 999; transition: transform 0.3s ease; animation: pulse 2s infinite; }
+        .whatsapp-float:hover { transform: scale(1.1); animation: none; }
+        .whatsapp-svg { fill: white; width: 32px; height: 32px; margin-top: 14px; }
+        @media (max-width: 768px) { .logo { font-size: 1.5rem; } .hamburger { display: block; } .nav-links { position: fixed; right: -100%; top: 0; height: 100vh; width: 250px; background-color: #2C3E50; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 5rem; transition: right 0.5s ease-in-out; box-shadow: -5px 0 15px rgba(0,0,0,0.2); } .nav-links.nav-active { right: 0; } .nav-links li { margin: 1.5rem 0; width: 100%; text-align: center; } .nav-links a { color: #fff; font-size: 1.2rem; } .nav-links a::after { background-color: #fff; } .close-icon { display: block; position: absolute; top: 20px; right: 25px; color: #fff; font-size: 2.5rem; cursor: pointer; } .page-header h1, .about-text h2, .values-section h2 { font-size: 2.2rem; } .about-section { flex-direction: column; } .footer { text-align: center; } .footer-column { min-width: 100%; } .whatsapp-float { width: 50px; height: 50px; bottom: 20px; right: 20px; } .whatsapp-svg { width: 28px; height: 28px; margin-top: 11px; } }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">Roabaalsar Furniture</div>
+            <ul class="nav-links">
+                <div class="close-icon">&times;</div>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="products.html">Shop</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="hamburger"><span></span><span></span><span></span></div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <h1>Our Journey: 30 Years of Trust</h1>
+        </section>
+
+        <section class="about-section">
+            <div class="about-text">
+                <h2>Furnishing Homes in Ongole Since 1993.</h2>
+                <p>For over three decades, Roabaalsar Furniture has been more than just a store; we are a part of the community. What started as a small, family-run business has grown into Ongole's most trusted name for quality furniture, built on a foundation of honesty and a passion for craftsmanship.</p>
+                <p>Our mission has always been simple: to provide beautiful, durable, and affordable furniture that transforms a house into a home. We believe every piece tells a story, and we are honored to be a part of yours.</p>
+            </div>
+            <div class="about-image">
+                <img src="https://via.placeholder.com/600x400.png?text=Our+Storefront+Since+1993" alt="Roabaalsar Furniture Storefront" loading="lazy">
+            </div>
+        </section>
+
+        <section class="values-section">
+            <h2>Why Choose Roabaalsar?</h2>
+            <div class="values-grid">
+                <div class="value-item">
+                    <div class="value-icon">★</div>
+                    <h3>Unmatched Quality</h3>
+                    <p>We source only the best materials and partner with trusted brands to ensure every piece of furniture is built to last for generations.</p>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon">✓</div>
+                    <h3>Generations of Experience</h3>
+                    <p>With 30+ years in the business, our deep understanding of furniture and customer needs is second to none in the region.</p>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon">🤝</div>
+                    <h3>Honest, Personal Service</h3>
+                    <p>We are not just sellers; we are advisors. We build lasting relationships by helping you find the perfect fit for your home and budget.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="cta-section">
+            <h2>Ready to Find Your Perfect Piece?</h2>
+            <p>Explore our diverse collections and discover why generations of families in Ongole trust us.</p>
+            <a href="products.html" class="cta-button">Browse Our Collections</a>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-column">
+            <h3>Roabaalsar Furniture</h3>
+            <p>Your trusted partner for quality furniture in Ongole for over 30 years.</p>
+            <p>&copy; 2025 Roabaalsar Furniture. All Rights Reserved.</p>
+        </div>
+        <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="products.html">Shop Now</a></li><li><a href="contact.html">Contact Us</a></li></ul>
+        </div>
+        <div class="footer-column">
+            <h3>Contact Info</h3>
+            <p>#8/330, Mangamuru Road,<br>Opposite More Super Market,<br>Ongole, Andhra Pradesh - 523002</p>
+            <p>Phone: 9849462952</p><p>Email: info@roabaalsarfurniture.com</p>
+        </div>
+    </footer>
+    <div class="footer-bottom">Website Demo by Local Connect Online</div>
+
+    <a href="https://wa.me/919849462952?text=Hello%20Roabaalsar%20Furniture,%20I%20have%20a%20question%20about%20your%20products." class="whatsapp-float" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="whatsapp-svg"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.894 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.371-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51-.173-.008-.371-.008-.57-.008-.198 0-.521.074-.792.372-.272.296-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.626.712.227 1.36.195 1.871.121.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg></a>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const hamburger = document.querySelector('.hamburger');
+            const navLinks = document.querySelector('.nav-links');
+            const closeNavBtn = document.querySelector('.close-icon');
+
+            hamburger.addEventListener('click', () => { navLinks.classList.add('nav-active'); });
+            closeNavBtn.addEventListener('click', () => { navLinks.classList.remove('nav-active'); });
+        });
+    </script>
+</body>
+</html>

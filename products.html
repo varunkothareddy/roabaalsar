@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Roabaalsar Collections - Roabaalsar Furniture</title>
+    <style>
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+            overflow-x: hidden;
+        }
+
+        main {
+            animation: fadeIn 1.5s ease-out forwards;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo { font-size: 1.8rem; font-weight: bold; color: #2C3E50; letter-spacing: 1px; }
+        .nav-links { list-style: none; display: flex; margin: 0; padding: 0; }
+        .nav-links li { position: relative; padding: 0 1.5rem; }
+        .nav-links a { text-decoration: none; color: #555; font-weight: 600; font-size: 1.05rem; transition: color 0.3s ease; }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -5px; left: 50%; width: 0; height: 3px;
+            background-color: #1ABC9C; transition: width 0.3s ease, left 0.3s ease;
+        }
+        .nav-links a:hover { color: #1ABC9C; }
+        .nav-links a:hover::after { width: 100%; left: 0; }
+        
+        .hamburger { display: none; cursor: pointer; }
+        .hamburger span { display: block; width: 25px; height: 3px; margin: 5px 0; background-color: #2C3E50; transition: 0.4s; }
+        .close-icon { display: none; }
+
+        .page-header {
+            padding: 4rem 5%;
+            background-color: #ecf0f1;
+            text-align: center;
+        }
+        .page-header h1 { font-size: 3rem; color: #2C3E50; margin: 0 0 1rem 0; }
+        .page-header p { font-size: 1.2rem; color: #555; max-width: 700px; margin: 0 auto; }
+
+        .categories-section { padding: 5rem 5%; text-align: center; background-color: #fff; }
+        .categories-section h2 { font-size: 2.8rem; margin-bottom: 3.5rem; color: #2C3E50; }
+        .category-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem; }
+        .category-card { text-decoration: none; color: #333; transition: transform 0.3s ease; }
+        .category-card:hover { transform: translateY(-5px); }
+        .category-image-wrapper {
+            width: 150px; height: 150px; border-radius: 50%; overflow: hidden;
+            margin: 0 auto 1rem auto; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border: 4px solid #fff;
+        }
+        .category-image-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+        .category-card h3 { font-size: 1.2rem; font-weight: 600; color: #2C3E50; }
+
+        .latest-products { padding: 5rem 5%; text-align: center; background-color: #ecf0f1; }
+        .latest-products h2 { font-size: 2.8rem; margin-bottom: 3.5rem; color: #2C3E50; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; }
+        .product-card {
+            background: #fff; border-radius: 10px; overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1); text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .product-card:hover { transform: translateY(-8px); box-shadow: 0 12px 25px rgba(0,0,0,0.15); }
+        .product-card img { max-width: 100%; height: 220px; object-fit: cover; }
+        .product-card-content { padding: 1.5rem; }
+        .product-card h4 { font-size: 1.3rem; margin: 0 0 0.5rem 0; color: #2C3E50; }
+        .product-card .price { font-size: 1.2rem; font-weight: bold; color: #1ABC9C; margin: 0; }
+
+        .partners-section { padding: 5rem 5%; text-align: center; background-color: #fff; }
+        .partners-section h2 { font-size: 2.8rem; margin-bottom: 3.5rem; color: #2C3E50; }
+        .partner-logos { display: flex; justify-content: center; align-items: center; gap: 4rem; flex-wrap: wrap; }
+        .partner-logo img { max-height: 60px; filter: grayscale(100%); transition: filter 0.3s ease, transform 0.3s ease; }
+        .partner-logo img:hover { filter: grayscale(0%); transform: scale(1.1); }
+
+        .footer { background: #2C3E50; color: #eee; padding: 4rem 5%; display: flex; justify-content: space-around; flex-wrap: wrap; gap: 2rem; }
+        .footer-column { flex: 1; min-width: 250px; max-width: 300px; }
+        .footer-column h3 { font-size: 1.5rem; color: #1ABC9C; margin-bottom: 1.5rem; }
+        .footer-column p, .footer-column a { font-size: 1rem; color: #ccc; text-decoration: none; display: block; margin-bottom: 0.8rem; transition: color 0.3s ease; }
+        .footer-column a:hover { color: #fff; }
+        .footer-column ul { list-style: none; padding: 0; }
+        .footer-column ul li { margin-bottom: 0.8rem; }
+        .footer-bottom { background: #233140; color: #aaa; text-align: center; padding: 1.5rem 5%; font-size: 0.9rem; border-top: 1px solid #3b5068; }
+
+        @media (max-width: 992px) {
+            .category-grid { grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+            .category-image-wrapper { width: 120px; height: 120px; }
+        }
+        
+        @media (max-width: 768px) {
+            .logo { font-size: 1.5rem; }
+            .hamburger { display: block; }
+            .nav-links {
+                position: fixed; right: -100%; top: 0; height: 100vh; width: 250px; background-color: #2C3E50;
+                flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 5rem;
+                transition: right 0.5s ease-in-out; box-shadow: -5px 0 15px rgba(0,0,0,0.2);
+            }
+            .nav-links.nav-active { right: 0; }
+            .nav-links li { margin: 1.5rem 0; width: 100%; text-align: center; }
+            .nav-links a { color: #fff; font-size: 1.2rem; }
+            .nav-links a::after { background-color: #fff; }
+            .close-icon { display: block; position: absolute; top: 20px; right: 25px; color: #fff; font-size: 2.5rem; cursor: pointer; }
+            .page-header h1, .categories-section h2, .latest-products h2, .partners-section h2 { font-size: 2.2rem; }
+            .category-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer { text-align: center; }
+            .footer-column { min-width: 100%; }
+        }
+       /* --- WHATSAPP FLOATING BUTTON STYLES --- */
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(37, 211, 102, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: #25D366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            box-shadow: 2px 2px 6px rgba(0,0,0,0.25);
+            z-index: 999; /* Increased z-index to stay on top */
+            transition: transform 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            animation: none;
+        }
+        .whatsapp-svg {
+            fill: white;
+            width: 32px;
+            height: 32px;
+            margin-top: 14px;
+        }
+
+        /* --- Mobile styles for WhatsApp Button --- */
+        @media (max-width: 768px) {
+            .whatsapp-float {
+                width: 50px;       /* Smaller button */
+                height: 50px;
+                bottom: 20px;      /* Closer to the edge */
+                right: 20px;
+            }
+            .whatsapp-svg {
+                width: 28px;       /* Smaller icon */
+                height: 28px;
+                margin-top: 11px;  /* Re-centered icon */
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">Roabaalsar Furniture</div>
+            <ul class="nav-links">
+                <div class="close-icon">&times;</div>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="products.html">Shop</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="hamburger"><span></span><span></span><span></span></div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <h1>Roabaalsar Collections</h1>
+            <p>For over 30 years, we've been dedicated to furnishing the homes of Ongole with pieces that blend timeless style with lasting quality. Explore our curated collections below.</p>
+        </section>
+
+        <section class="categories-section">
+            <h2>Shop by Category</h2>
+            <div class="category-grid">
+                <a href="#" class="category-card"><div class="category-image-wrapper"><img src="https://i.pinimg.com/1200x/26/cd/49/26cd49756172ca62aa433dc0a604e789.jpg" alt="Sofas"></div><h3>Sofas</h3></a>
+                <a href="#" class="category-card"><div class="category-image-wrapper"><img src="https://i.pinimg.com/1200x/5c/74/b3/5c74b34c0c16330d1d4857f81f75c012.jpg" alt="Beds"></div><h3>Beds</h3></a>
+                <a href="#" class="category-card"><div class="category-image-wrapper"><img src="https://i.pinimg.com/736x/e3/2f/cd/e32fcdef4c52ca4b652202d9e3c41a57.jpg" alt="Office Furniture"></div><h3>Office Furniture</h3></a>
+                <a href="#" class="category-card"><div class="category-image-wrapper"><img src="https://i.pinimg.com/736x/28/16/89/281689de6028097dd1e25615075b4fd1.jpg" alt="Wardrobes"></div><h3>Wardrobes</h3></a>
+                <a href="#" class="category-card"><div class="category-image-wrapper"><img src="https://i.pinimg.com/1200x/b5/fd/c3/b5fdc394570ddafd4f306e5eb2553aa4.jpg" alt="Dining"></div><h3>Dining</h3></a>
+                <a href="#" class="category-card"><div class="category-image-wrapper"><img src="https://i.pinimg.com/736x/aa/2f/75/aa2f75a7fa1ef88b5c1dc1d5b5663be4.jpg" alt="Chairs"></div><h3>Chairs</h3></a>
+                <a href="#" class="category-card"><div class="category-image-wrapper"><img src="https://i.pinimg.com/736x/6a/37/3e/6a373e6818eb7ad01a59c5e8526ebcf4.jpg" alt="Decor"></div><h3>Decor</h3></a>
+                <a href="#" class="category-card"><div class="category-image-wrapper"><img src="https://i.pinimg.com/1200x/22/6a/d8/226ad8542100177dad7e705e6c9422e4.jpg" alt="Outdoor"></div><h3>Outdoor</h3></a>
+            </div>
+        </section>
+
+        <section class="latest-products">
+            <h2>Our Latest Products</h2>
+            <div class="product-grid">
+                <div class="product-card"><img src="https://i.pinimg.com/1200x/e8/0f/b9/e80fb9cd44da11a7a478bd9694766824.jpg" alt="Sofa"><div class="product-card-content"><h4>Plush L-Shape Sectional</h4><p class="price">Rs. 68,000</p></div></div>
+                <div class="product-card"><img src="https://i.pinimg.com/1200x/93/90/29/9390296631b03f0748a8fd6c8a9e2510.jpg" alt="Dining Table"><div class="product-card-content"><h4>Marble Top 6-Seater Dining Set</h4><p class="price">Rs. 45,500</p></div></div>
+                <div class="product-card"><img src="https://i.pinimg.com/1200x/c1/57/b6/c157b620bff4118f670b9e02fec47d11.jpg" alt="Bed"><div class="product-card-content"><h4>King Size Upholstered Bed</h4><p class="price">Rs. 32,000</p></div></div>
+                <div class="product-card"><img src="https://i.pinimg.com/1200x/e7/97/d6/e797d69f81b39b8e611324d2a45e896e.jpg" alt="Office Chair"><div class="product-card-content"><h4>High-Back Ergonomic Chair</h4><p class="price">Rs. 18,999</p></div></div>
+                <div class="product-card"><img src="https://i.pinimg.com/736x/b7/5d/6f/b75d6f269df08805d05b532a75b6a851.jpg" alt="Bookshelf"><div class="product-card-content"><h4>Wooden Bookshelf</h4><p class="price">Rs. 15,500</p></div></div>
+                <div class="product-card"><img src="https://i.pinimg.com/736x/74/66/ec/7466ecd8e3da05a491de145dbf07e603.jpg" alt="Dressing Table"><div class="product-card-content"><h4>Compact Dressing Table</h4><p class="price">Rs. 19,000</p></div></div>
+                <div class="product-card"><img src="https://i.pinimg.com/1200x/2a/91/4c/2a914c06f68fb554a610d66ee5c42a48.jpg" alt="Center Table"><div class="product-card-content"><h4>Elegant Center Table</h4><p class="price">Rs. 14,000</p></div></div>
+            </div>
+        </section>
+
+        <section class="partners-section">
+            <h2>Our Trusted Brand Partners</h2>
+            <div class="partner-logos">
+                <div class="partner-logo"><img src="https://i.pinimg.com/736x/3b/24/35/3b243568a6b5f99260164c41d54d554d.jpg" alt="Kurl-on"></div>
+                <div class="partner-logo"><img src="https://www.nilkamalfurniture.com/cdn/shop/files/Nilkamal_Logo_v2_410x.svg?v=1713951127" alt="Nilkamal"></div>
+                <div class="partner-logo"><img src="https://interio.com/media/website_logo/default/logo_final.png" alt="Godrej Interio"></div>
+                <div class="partner-logo"><img src="https://www.wiproseatingsolutions.com/storage/uploads/site-common-content/9de1eea5-0979-4c88-b262-db9f46713ec6.svg" alt="Wipro Furniture"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-column">
+            <h3>Roabaalsar Furniture</h3>
+            <p>Your trusted partner for quality furniture in Ongole for over 30 years.</p>
+            <p>&copy; 2025 Roabaalsar Furniture. All Rights Reserved.</p>
+        </div>
+        <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="products.html">Shop Now</a></li><li><a href="contact.html">Contact Us</a></li></ul>
+        </div>
+        <div class="footer-column">
+            <h3>Contact Info</h3>
+            <p>#8/330, Mangamuru Road,<br>Opposite More Super Market,<br>Ongole, Andhra Pradesh - 523002</p>
+            <p>Phone: 9849462952</p><p>Email: info@roabaalsarfurniture.com</p>
+        </div>
+    </footer>
+    <div class="footer-bottom">Website Demo by Local Connect Online</div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const hamburger = document.querySelector('.hamburger');
+            const navLinks = document.querySelector('.nav-links');
+            const closeNavBtn = document.querySelector('.close-icon');
+
+            hamburger.addEventListener('click', () => { navLinks.classList.add('nav-active'); });
+            closeNavBtn.addEventListener('click', () => { navLinks.classList.remove('nav-active'); });
+        });
+    </script>
+<a href="https://wa.me/919849462952?text=Hello%20Roabaalsar%20Furniture,%20I%20have%20a%20question%20about%20your%20products." class="whatsapp-float" target="_blank">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="whatsapp-svg">
+            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.894 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.371-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51-.173-.008-.371-.008-.57-.008-.198 0-.521.074-.792.372-.272.296-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.626.712.227 1.36.195 1.871.121.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+        </svg>
+    </a>
+</body>
+</html>
